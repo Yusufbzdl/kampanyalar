@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "FırsatRadarı — Otomatik Kupon Deneyici",
+  "version": "1.0.0",
+  "description": "Sepet ve ödeme sayfalarında veritabanındaki doğrulanmış kuponları tek tıkla dener ve en yüksek indirimi uygular.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FırsatRadarı Kupon Bulucu"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.trendyol.com/*",
+        "*://*.hepsiburada.com/*",
+        "*://*.amazon.com.tr/*",
+        "*://*.n11.com/*",
+        "*://*.pazarama.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
