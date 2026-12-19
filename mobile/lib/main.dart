@@ -17,7 +17,7 @@ class FirsatRadariApp extends StatelessWidget {
       theme: ThemeData(
         colorSchemeSeed: const Color(0xFF059669),
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+        scaffoldBackgroundColor: const Color(0xFFF1F5F9),
       ),
       home: const MainShell(),
     );
@@ -63,15 +63,22 @@ class _MainShellState extends State<MainShell> {
       ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          SwitchListTile(
-            title: const Text('Sadece Kart/Üyeliklerime Uygun Fırsatlar'),
-            value: _onlyEligible,
-            onChanged: (v) => setState(() => _onlyEligible = v),
+          Card(
+            child: SwitchListTile(
+              title: const Text(
+                'Sadece Kart/Üyeliklerime Uygun Fırsatlar',
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+              ),
+              value: _onlyEligible,
+              onChanged: (v) => setState(() => _onlyEligible = v),
+            ),
           ),
-          const Divider(),
-          const Text('Kredi Kartlarım', style: TextStyle(fontWeight: FontWeight.bold)),
+          const SizedBox(height: 16),
+          const Text('Kredi Kartlarım', style: TextStyle(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
+            runSpacing: 6,
             children: _cards.map((c) {
               final active = _myCards.contains(c);
               return FilterChip(
@@ -83,10 +90,12 @@ class _MainShellState extends State<MainShell> {
               );
             }).toList(),
           ),
-          const SizedBox(height: 16),
-          const Text('Üyeliklerim', style: TextStyle(fontWeight: FontWeight.bold)),
+          const SizedBox(height: 20),
+          const Text('Üyeliklerim', style: TextStyle(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
+            runSpacing: 6,
             children: _memberships.map((m) {
               final active = _myMemberships.contains(m);
               return FilterChip(
@@ -102,24 +111,93 @@ class _MainShellState extends State<MainShell> {
       ),
     ];
 
-    return Scaffold(
+    final scaffold = Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'FırsatRadarı',
-          style: TextStyle(fontWeight: FontWeight.w800),
-        ),
+        elevation: 0,
         backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: const Color(0xFF059669),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(Icons.bolt_rounded, color: Colors.white, size: 18),
+            ),
+            const SizedBox(width: 8),
+            const Text(
+              'FırsatRadarı',
+              style: TextStyle(
+                fontWeight: FontWeight.w900,
+                fontSize: 18,
+                color: Color(0xFF0F172A),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            onPressed: () => setState(() => _tabIndex = 1),
+            icon: const Icon(Icons.notifications_none_rounded, color: Color(0xFF0F172A)),
+            tooltip: 'Alarmlar',
+          ),
+        ],
       ),
       body: pages[_tabIndex],
       bottomNavigationBar: NavigationBar(
+        backgroundColor: Colors.white,
         selectedIndex: _tabIndex,
         onDestinationSelected: (i) => setState(() => _tabIndex = i),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.local_fire_department), label: 'Fırsatlar'),
-          NavigationDestination(icon: Icon(Icons.notifications), label: 'Alarmlar'),
-          NavigationDestination(icon: Icon(Icons.credit_card), label: 'Bana Özel'),
+          NavigationDestination(
+            icon: Icon(Icons.local_fire_department_outlined),
+            selectedIcon: Icon(Icons.local_fire_department_rounded),
+            label: 'Fırsatlar',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.notifications_outlined),
+            selectedIcon: Icon(Icons.notifications_rounded),
+            label: 'Alarmlar',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.credit_card_outlined),
+            selectedIcon: Icon(Icons.credit_card_rounded),
+            label: 'Bana Özel',
+          ),
         ],
       ),
+    );
+
+    // Geniş masaüstü tarayıcıda mobil telefon çerçevesi içinde göster
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth > 520) {
+          return Container(
+            color: const Color(0xFF0F172A),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Container(
+              width: 420,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(32),
+                border: Border.all(color: const Color(0xFF334155), width: 6),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x55000000),
+                    blurRadius: 30,
+                    offset: Offset(0, 12),
+                  ),
+                ],
+              ),
+              child: scaffold,
+            ),
+          );
+        }
+        return scaffold;
+      },
     );
   }
 }
