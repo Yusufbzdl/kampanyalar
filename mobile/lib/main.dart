@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'screens/alerts_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/premium_screen.dart';
 
 void main() {
   runApp(const FirsatRadariApp());
@@ -60,6 +61,7 @@ class _MainShellState extends State<MainShell> {
         onlyEligible: _onlyEligible,
       ),
       const AlertsScreen(),
+      const PremiumScreen(),
       ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -74,7 +76,10 @@ class _MainShellState extends State<MainShell> {
             ),
           ),
           const SizedBox(height: 16),
-          const Text('Kredi Kartlarım', style: TextStyle(fontWeight: FontWeight.w800)),
+          const Text(
+            'Kredi Kartlarım',
+            style: TextStyle(fontWeight: FontWeight.w800),
+          ),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -91,7 +96,10 @@ class _MainShellState extends State<MainShell> {
             }).toList(),
           ),
           const SizedBox(height: 20),
-          const Text('Üyeliklerim', style: TextStyle(fontWeight: FontWeight.w800)),
+          const Text(
+            'Üyeliklerim',
+            style: TextStyle(fontWeight: FontWeight.w800),
+          ),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -124,7 +132,11 @@ class _MainShellState extends State<MainShell> {
                 color: const Color(0xFF059669),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.bolt_rounded, color: Colors.white, size: 18),
+              child: const Icon(
+                Icons.bolt_rounded,
+                color: Colors.white,
+                size: 18,
+              ),
             ),
             const SizedBox(width: 8),
             const Text(
@@ -140,7 +152,10 @@ class _MainShellState extends State<MainShell> {
         actions: [
           IconButton(
             onPressed: () => setState(() => _tabIndex = 1),
-            icon: const Icon(Icons.notifications_none_rounded, color: Color(0xFF0F172A)),
+            icon: const Icon(
+              Icons.notifications_none_rounded,
+              color: Color(0xFF0F172A),
+            ),
             tooltip: 'Alarmlar',
           ),
         ],
@@ -160,6 +175,11 @@ class _MainShellState extends State<MainShell> {
             icon: Icon(Icons.notifications_outlined),
             selectedIcon: Icon(Icons.notifications_rounded),
             label: 'Alarmlar',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.workspace_premium_outlined),
+            selectedIcon: Icon(Icons.workspace_premium_rounded),
+            label: 'Premium',
           ),
           NavigationDestination(
             icon: Icon(Icons.credit_card_outlined),
