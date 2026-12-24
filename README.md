@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# 🎯 FırsatRadarı — Hibrit İndirim, Kupon ve Anlık Fiyat Takip Platformu
 
-First, run the development server:
+**E-ticaret indirimlerini, kupon kodlarını ve kampanyaları otomatik veri toplayıcılar ve topluluk doğrulamasıyla birleştiren Web, Mobil ve Tarayıcı Eklentisi ekosistemi.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Python](https://img.shields.io/badge/Python-Scraper-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-Mobile-02569B?style=flat-square&logo=flutter&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+</div>
+
+---
+
+## ✨ Öne Çıkan Özellikler
+
+- **🔥 Sıcak Fırsat Akışı & Mağaza Sayfaları (`/firsat/[id]`, `/magaza/[slug]`):** Kupon kodları, geçmiş fiyat karşılaştırmaları ve mağaza bazlı kampanya vitrinleri.
+- **🤖 Python Veri Toplama Servisi (`services/scraper`):** Kampanya ve fiyat değişimlerini tarayıp `/api/sync` üzerinden platformla eşitleyen arka plan servisi.
+- **🔔 Kişisel Fiyat & Kelime Alarmları (`/alarmlar`):** Belirlenen anahtar kelime veya hedef fiyat eşiğine ulaşıldığında anlık bildirim kuralları.
+- **🧩 Tarayıcı Eklentisi & Topluluk Doğrulaması (`/eklenti`, `/topluluk`, `/paylas`):** Kullanıcıların fırsat paylaşabildiği, oylayabildiği ve alışveriş sırasında kupon yakalayan eklenti entegrasyonu.
+- **💎 Premium Planlar & Yönetim Paneli (`/premium`, `/admin`):** Gelişmiş alarm/analiz kotaları ve içerik moderasyon ekranı.
+
+---
+
+## 🗂️ Proje Yapısı
+
+```text
+firsat-radari/
+├── src/app/            # Next.js 16 (App Router + React 19 + Tailwind CSS 4) Web & API
+├── services/scraper/   # Python tabanlı kampanya ve fiyat tarama servisi
+├── mobile/             # Flutter mobil istemcisi
+└── docker-compose.yml  # Konteyner ve servis orkestrasyonu
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Kurulum ve Çalıştırma
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Web Platformu
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+### Python Scraper Servisi
+```bash
+cd services/scraper
+pip install -r requirements.txt
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Flutter Mobil İstemci
+```bash
+cd mobile
+flutter pub get
+flutter run
+```
